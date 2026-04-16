@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Tiffins - Restaurant</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+        /* Navbar */
+       header{
+    width: 100%;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #ff6600, #ff3300);
+    padding: 12px 20px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    gap: 20px;
+}
+
+nav img {
+    height: 40px;
+    width: 40px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 5px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+    background: #ffd700;
+    color: black;
+}
+ 
+       
+
+
+        /* Grid Container */
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 20px 0;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 10px;
+            text-align: center;
+        }
+        .card-content h3 {
+            margin: 5px 0;
+        }
+        .price {
+            color: #ff3300;
+            font-weight: bold;
+        }
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .footer-section {
+            width: 250px;
+            margin: 10px;
+        }
+        .footer-section h3 {
+            border-bottom: 2px solid #ff6600;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+            margin-right: 10px;
+            text-decoration: none;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            border-top: 1px solid #555;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+<header>
+    <nav>
+      <img src="https://img.icons8.com/fluency/96/000000/restaurant.png" alt="logo">
+      Foodie Heaven
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'tiffin' %}">Tiffins</a>
+      <a href="{% url 'biryanis' %}">Biryani's</a>
+      <a href="{% url 'nonvegstarters' %}">Non-Veg starters</a>
+      <a href="{% url 'veg' %}">Veg-starters</a>
+      <a href="{% url 'drinks' %}">Drinks</a>
+      <a href="{% url 'cakes' %}">Cakes</a>
+      <a href="{% url 'icecream' %}">Ice Creams</a>
+    </nav>
+</header>
+
+
+
+    <!-- Tiffins -->
+    <div class="container">
+        <h1 style="text-align:center; color:#ff3300;">Tiffin Menu</h1>
+        <div class="grid">
+            <div class="card"><img src="{% static 'tiffins/idli.jpeg' %}"><div class="card-content"><h3>Idli</h3><p class="price">₹40</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/medu vada.jpeg' %}"><div class="card-content"><h3>Medu Vada</h3><p class="price">₹50</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/masala dosa.jpeg' %}"><div class="card-content"><h3>Masala Dosa</h3><p class="price">₹70</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/plain dosa.jpeg' %}"><div class="card-content"><h3>Plain Dosa</h3><p class="price">₹60</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/ravva dosa.jpeg' %}"><div class="card-content"><h3>Rava Dosa</h3><p class="price">₹80</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/onion uttapam.jpeg' %}"><div class="card-content"><h3>Onion Uttapam</h3><p class="price">₹85</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/plain uttapam.jpeg' %}"><div class="card-content"><h3>Plain Uttapam</h3><p class="price">₹75</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/upma.jpeg' %}"><div class="card-content"><h3>Upma</h3><p class="price">₹55</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/pongal.jpeg' %}"><div class="card-content"><h3>Pongal</h3><p class="price">₹65</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/pesarattu.jpeg' %}"><div class="card-content"><h3>Pesarattu</h3><p class="price">₹90</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/poori.jpeg' %}"><div class="card-content"><h3>Poori with Potato Curry</h3><p class="price">₹70</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/chapati.jpeg' %}"><div class="card-content"><h3>Chapati with Curry</h3><p class="price">₹65</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/aloo parata.jpeg' %}"><div class="card-content"><h3>Paratha (Aloo)</h3><p class="price">₹80</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/panner parata.jpeg' %}"><div class="card-content"><h3>Paratha (Paneer)</h3><p class="price">₹95</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/lemon rice.jpeg' %}"><div class="card-content"><h3>Lemon Rice</h3><p class="price">₹60</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/tamarind rice.jpeg' %}"><div class="card-content"><h3>Tamarind Rice</h3><p class="price">₹60</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/curd rice.jpeg' %}"><div class="card-content"><h3>Curd Rice</h3><p class="price">₹55</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/veg rice.jpeg' %}"><div class="card-content"><h3>Vegetable Biryani (Mini)</h3><p class="price">₹90</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/mini meals.jpeg' %}"><div class="card-content"><h3>Mini Meals</h3><p class="price">₹120</p></div></div>
+            <div class="card"><img src="{% static 'tiffins/idli sambar.jpg' %}"><div class="card-content"><h3>Mini Idli with Sambar</h3><p class="price">₹65</p></div></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Serving delicious dishes with love and passion since 1990. We bring the taste of tradition to your table.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📍 123 Food Street, Flavor Town</p>
+                <p>📞 +91 98765 43210</p>
+                <p>✉ info@restaurant.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#">🌐</a>
+                    <a href="#">📘</a>
+                    <a href="#">📸</a>
+                    <a href="#">🐦</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Your Restaurant. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

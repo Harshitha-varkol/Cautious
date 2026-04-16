@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>starters</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+        /* Navbar */
+        header{
+    width: 100%;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #ff6600, #ff3300);
+    padding: 12px 20px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    gap: 20px;
+}
+
+nav img {
+    height: 40px;
+    width: 40px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 5px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+    background: #ffd700;
+    color: black;
+}
+
+
+
+        /* Grid Container */
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 20px 0;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 10px;
+            text-align: center;
+        }
+        .card-content h3 {
+            margin: 5px 0;
+        }
+        .price {
+            color: #ff3300;
+            font-weight: bold;
+        }
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .footer-section {
+            width: 250px;
+            margin: 10px;
+        }
+        .footer-section h3 {
+            border-bottom: 2px solid #ff6600;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+            margin-right: 10px;
+            text-decoration: none;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            border-top: 1px solid #555;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+<header>
+    <nav>
+      <img src="https://img.icons8.com/fluency/96/000000/restaurant.png" alt="logo">
+      Foodie Heaven
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'tiffin' %}">Tiffins</a>
+      <a href="{% url 'biryanis' %}">Biryani's</a>
+      <a href="{% url 'nonvegstarters' %}">Non-Veg starters</a>
+      <a href="{% url 'veg' %}">Veg-starters</a>
+      <a href="{% url 'drinks' %}">Drinks</a>
+      <a href="{% url 'cakes' %}">Cakes</a>
+      <a href="{% url 'icecream' %}">Ice Creams</a>
+    </nav>
+</header>
+
+
+    <!-- Tiffins -->
+    <div class="container">
+        <h1 style="text-align:center; color:#ff3300;">Non-Veg Starters</h1>
+        <div class="grid">
+            <div class="card"><img src="{% static 'nonvegstarters/chicken 65.jpeg' %}"><div class="card-content"><h3>Chicken 65</h3><p class="price">₹180</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/chicken lollipop.jpeg' %}"><div class="card-content"><h3>Chicken Lollipop</h3><p class="price">₹200</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/peppar chicken.jpeg' %}"><div class="card-content"><h3>Pepper Chicken</h3><p class="price">₹170</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/chicken thikka.jpeg' %}"><div class="card-content"><h3>Chicken Tikka</h3><p class="price">₹260</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/chicken masala thikka.jpeg' %}"><div class="card-content"><h3>Chicken Malai Tikka</h3><p class="price">₹180</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/tangdi kabab.jpeg' %}"><div class="card-content"><h3>Tangdi Kebab</h3><p class="price">₹285</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/seekh kabab.jpeg' %}"><div class="card-content"><h3>Seekh Kebab</h3><p class="price">₹175</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/tandoori chicken.jpeg' %}"><div class="card-content"><h3>Tandoori Chicken (Half)</h3><p class="price">₹255</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/tandoori mutton.jpeg' %}"><div class="card-content"><h3>Tandoori Mutton (Full)</h3><p class="price">₹265</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/mutton seekh kabab.jpeg' %}"><div class="card-content"><h3>Mutton Seekh Kebab</h3><p class="price">₹190</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/mutton thikka.jpg' %}"><div class="card-content"><h3>Mutton Tikka</h3><p class="price">₹250</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/fish thikka.jpeg' %}"><div class="card-content"><h3>Fish Tikka</h3><p class="price">₹165</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/fish fry.jpeg' %}"><div class="card-content"><h3>Fish Fry</h3><p class="price">₹280</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/prawn fry.jpeg' %}"><div class="card-content"><h3>Prawn Fry</h3><p class="price">₹195</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/prawn thikka.jpg' %}"><div class="card-content"><h3>Prawn Tikka</h3><p class="price">₹260</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/chilli chicken.jpeg' %}"><div class="card-content"><h3>Chilli Chicken</h3><p class="price">₹160</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/chicken manchurian.jpeg' %}"><div class="card-content"><h3>Chicken Manchurian</h3><p class="price">₹255</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/gar butter prawns.jpeg' %}"><div class="card-content"><h3>Garlic Butter Prawns (Mini)</h3><p class="price">₹290</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/egg pakora.jpg' %}"><div class="card-content"><h3>Egg Pakora </h3><p class="price">₹220</p></div></div>
+            <div class="card"><img src="{% static 'nonvegstarters/mutton chops.jpeg' %}"><div class="card-content"><h3>Mutton Chops</h3><p class="price">₹165</p></div></div>
+        </div>
+    </div>
+
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Serving delicious dishes with love and passion since 1990. We bring the taste of tradition to your table.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📍 123 Food Street, Flavor Town</p>
+                <p>📞 +91 98765 43210</p>
+                <p>✉ info@restaurant.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#">🌐</a>
+                    <a href="#">📘</a>
+                    <a href="#">📸</a>
+                    <a href="#">🐦</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Your Restaurant. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>
+

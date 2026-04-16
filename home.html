@@ -1,0 +1,682 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Foodie Heaven — Offers</title>
+<style>
+  :root{
+    --accent:#ff4d4d;
+    --accent-dark:#ff2f2f;
+    --muted:#6b6b6b;
+    --card-radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    background:#f6f7f9; color:#222; -webkit-font-smoothing:antialiased;
+  }
+
+header{
+    width: 100%;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #ff6600, #ff3300);
+    padding: 12px 20px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    gap: 20px;
+}
+
+nav img {
+    height: 40px;
+    width: 40px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 5px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+    background: #ffd700;
+    color: black;
+}
+
+
+
+  /* HERO */
+  .hero{
+    background-image:linear-gradient(rgba(0,0,0,0.25),rgba(0,0,0,0.15)), url("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=70");
+    background-size:cover;background-position:center;
+    padding:48px 20px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;
+    color:#fff; margin-bottom:18px;
+  }
+  .hero .inner{max-width:1200px;margin:0 auto;display:flex;gap:20px;align-items:center;justify-content:space-between}
+  .hero h1{margin:0;font-size:34px;line-height:1.05}
+  .hero p{margin:6px 0 0;color:#ffecec;font-weight:600}
+
+  /* OFFERS GRID */
+  .container{max-width:1200px;margin:18px auto;padding:0 16px}
+  .section-title{display:flex;align-items:center;gap:12px;margin:6px 0 14px;font-size:20px;color:#222}
+  .grid{
+    display:grid;gap:16px;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  }
+
+  .card{
+    background:#fff;border-radius:var(--card-radius);overflow:hidden;box-shadow:0 8px 26px rgba(17,17,17,0.06);
+    transition:transform .18s ease, box-shadow .18s ease;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-8px);box-shadow:0 18px 48px rgba(17,17,17,0.12)}
+  .card img{width:100%;height:160px;object-fit:cover;display:block;background:#eee}
+  .meta{padding:12px 14px;flex:1;display:flex;flex-direction:column;gap:8px}
+  .dish-name{font-weight:800;color:#111}
+  .dish-desc{font-size:13px;color:var(--muted);min-height:36px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .price{color:#1b8f4a;font-weight:800}
+  .offer-badge{background:#fff4e1;color:#a65b00;padding:6px 8px;border-radius:8px;font-weight:800;font-size:13px;box-shadow:0 1px 0 rgba(0,0,0,0.04)}
+  .small{font-size:12px;color:var(--muted)}
+
+  /* floating cart */
+  .cart{
+    position:fixed;right:18px;bottom:18px;background:var(--accent);color:#fff;padding:12px 14px;border-radius:999px;
+    box-shadow:0 10px 30px rgba(255,77,77,0.24);font-weight:800;cursor:pointer;z-index:140;
+  }
+  .footer {
+  background-color: #222;
+  color: #ddd;
+  font-family: Arial, sans-serif;
+  width: 100%;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1300px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 200px;
+  margin: 10px 20px;
+}
+
+.footer-col h4 {
+  color: #fff;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.footer-col a {
+  display: block;
+  color: #ccc;
+  text-decoration: none;
+  margin: 6px 0;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: #fff;
+}
+
+.store-icon {
+  width: 120px;
+  margin: 8px 0;
+  display: block;
+}
+
+.social-icons img {
+  width: 32px;
+  margin-right: 10px;
+  transition: transform 0.2s;
+}
+
+.social-icons img:hover {
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  background-color: #111;
+  text-align: center;
+  padding: 15px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+      <img src="https://img.icons8.com/fluency/96/000000/restaurant.png" alt="logo">
+      Foodie Heaven
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'tiffin' %}">Tiffins</a>
+      <a href="{% url 'biryanis' %}">Biryani's</a>
+      <a href="{% url 'nonvegstarters' %}">Non-Veg starters</a>
+      <a href="{% url 'veg' %}">Veg-starters</a>
+      <a href="{% url 'drinks' %}">Drinks</a>
+      <a href="{% url 'cakes' %}">Cakes</a>
+      <a href="{% url 'icecream' %}">Ice Creams</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="inner">
+    <div>
+      <h1>Today's Hot Offers — Only on Foodie Heaven</h1>
+      <p>Handpicked offer dishes. Tap any category to see full menu.</p>
+    </div>
+    <div style="text-align:right">
+      <div style="background:rgba(255,255,255,0.12);padding:12px 16px;border-radius:12px;display:inline-block">
+        <div style="font-weight:800;font-size:20px">Flat 20% OFF</div>
+        <div class="small">On selected dishes • Today only</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS (50 items) - Home shows only items that have offers -->
+<div class="container" id="offers">
+  <div class="section-title">🔥 Hot Offers</div>
+
+  <div class="grid" id="offers-grid">
+    <!-- 1 -- Veg Biryani -->
+    <article class="card">
+      <img src="{% static 'menu/veg-biryani.jpeg' %}" alt="Vegetable Biryani">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Vegetable Biryani</div>
+          <div class="dish-desc">Fragrant basmati with mixed veggies, saffron & raita.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹179</div>
+          <div class="offer-badge">20% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 -- Chicken Biryani -->
+    <article class="card">
+      <img src="{% static 'menu/chicken-biryani.jpeg' %}" alt="Chicken Biryani">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Chicken Biryani</div>
+          <div class="dish-desc">Slow-cooked biryani with tender chicken & spices.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹249</div>
+          <div class="offer-badge">25% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 -- Mutton Biryani -->
+    <article class="card">
+      <img src="{% static 'menu/mutton-biryani.jpeg' %}" alt="Mutton Biryani">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Mutton Biryani</div>
+          <div class="dish-desc">Rich mutton pieces layered with aromatic rice.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹349</div>
+          <div class="offer-badge">20% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 -- Paneer Butter Masala -->
+    <article class="card">
+      <img src="{% static 'menu/pannerbuttermasala.jpeg' %}" alt="Paneer Butter Masala">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Paneer Butter Masala</div>
+          <div class="dish-desc">Creamy tomato & butter gravy with soft paneer cubes.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹229</div>
+          <div class="offer-badge">15% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 -- Butter Chicken -->
+    <article class="card">
+      <img src="{% static 'menu/butterchicken.jpeg' %}" alt="Butter Chicken">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Butter Chicken</div>
+          <div class="dish-desc">Signature creamy buttered tomato gravy with chicken.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹299</div>
+          <div class="offer-badge">18% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 -- Masala Dosa -->
+    <article class="card">
+      <img src="{% static 'menu/masaladosa.jpeg' %}" alt="Masala Dosa">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Masala Dosa</div>
+          <div class="dish-desc">Crispy dosa stuffed with spicy potato masala & chutneys.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹89</div>
+          <div class="offer-badge">10% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7 -- Idli Sambar -->
+    <article class="card">
+      <img src="{% static 'menu/idlisambar.jpeg' %}" alt="Idli Sambar">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Idli Sambar</div>
+          <div class="dish-desc">Soft fermented idlis with hot sambar & coconut chutney.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹59</div>
+          <div class="offer-badge">8% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8 -- Paneer Tikka -->
+    <article class="card">
+      <img src="{% static 'menu/pannertikka.jpeg' %}" alt="Paneer Tikka">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Paneer Tikka</div>
+          <div class="dish-desc">Smoky grilled paneer skewers served with mint chutney.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹199</div>
+          <div class="offer-badge">Buy 1 Get 1</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 9 -- Veg Pulao -->
+    <article class="card">
+      <img src="{% static 'menu/veg-pulav.jpeg' %}" alt="Veg Pulao">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Veg Pulao</div>
+          <div class="dish-desc">Lightly spiced basmati rice with garden vegetables.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹149</div>
+          <div class="offer-badge">15% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10 -- Chicken Tikka -->
+    <article class="card">
+      <img src="{% static 'menu/chicken thikka.jpeg' %}" alt="Chicken Tikka">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Chicken Tikka</div>
+          <div class="dish-desc">Marinated chicken cubes chargrilled with spices.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹219</div>
+          <div class="offer-badge">12% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 11 -- Tandoori Chicken -->
+    <article class="card">
+      <img src="{% static 'menu/tandoori chicken.jpeg' %}" alt="Tandoori Chicken">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Tandoori Chicken</div>
+          <div class="dish-desc">Spiced, yogurt-marinated chicken roasted in tandoor.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹249</div>
+          <div class="offer-badge">15% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 12 -- Fish Fry -->
+    <article class="card">
+      <img src="{% static 'menu/fish fry.jpeg' %}" alt="Fish Fry">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Crispy Fish Fry</div>
+          <div class="dish-desc">Golden fried fish with pepper & lemon.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹199</div>
+          <div class="offer-badge">10% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 13 -- Prawns Curry -->
+    <article class="card">
+      <img src="{% static 'menu/prawns curry.jpeg' %}" alt="Prawns Curry">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Prawns Curry</div>
+          <div class="dish-desc">Succulent prawns simmered in spicy coconut gravy.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹299</div>
+          <div class="offer-badge">18% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 14 -- Gobi Manchurian -->
+    <article class="card">
+      <img src="{% static 'menu/gobi manchurian.jpeg' %}" alt="Gobi Manchurian">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Gobi Manchurian</div>
+          <div class="dish-desc">Crispy cauliflower tossed in Indo-Chinese sauce.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹159</div>
+          <div class="offer-badge">18% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 15 -- Veg Pizza -->
+    <article class="card">
+      <img src="{% static 'menu/veg pizza.jpeg' %}" alt="Veg Pizza">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Veg Pizza</div>
+          <div class="dish-desc">Thin crust pizza topped with colorful veggies & cheese.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹329</div>
+          <div class="offer-badge">20% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 16 -- Chicken Wings -->
+    <article class="card">
+      <img src="{% static 'menu/chicken wings.jpg' %}" alt="Chicken Wings">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Spicy Chicken Wings</div>
+          <div class="dish-desc">Crispy wings tossed in a spicy glaze.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹179</div>
+          <div class="offer-badge">10% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 17 -- Grilled Chicken -->
+    <article class="card">
+      <img src="{% static 'menu/grilled chicken.jpeg' %}" alt="Grilled Chicken">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Herb Grilled Chicken</div>
+          <div class="dish-desc">Juicy chicken marinated with herbs, chargrilled.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹269</div>
+          <div class="offer-badge">15% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 18 -- Mutton Curry -->
+    <article class="card">
+      <img src="{% static 'menu/mutton curry.jpeg' %}" alt="Mutton Curry">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Mutton Curry</div>
+          <div class="dish-desc">Hearty curry slow-cooked with whole spices.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹349</div>
+          <div class="offer-badge">12% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 19 -- Fish Curry -->
+    <article class="card">
+      <img src="{% static 'menu/fish curry.jpeg' %}" alt="Fish Curry">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Coastal Fish Curry</div>
+          <div class="dish-desc">Tangy & spicy fish curry with coconut notes.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹229</div>
+          <div class="offer-badge">10% OFF</div>
+        </div>
+      </div>
+    </article>
+      <!-- 23 -- Chicken Momos -->
+    <article class="card">
+      <img src="{% static 'menu/chicken momos.jpeg' %}" alt="Chicken Momos">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Chicken Momos</div>
+          <div class="dish-desc">Juicy chicken dumplings with tangy dip.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹129</div>
+          <div class="offer-badge">10% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 20 -- Aloo Paratha -->
+    <article class="card">
+      <img src="{% static 'menu/aloo parata.jpeg' %}" alt="Aloo Paratha">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Aloo Paratha</div>
+          <div class="dish-desc">Stuffed potato paratha served with curd & pickle.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹79</div>
+          <div class="offer-badge">8% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 21 -- Chole Bhature -->
+    <article class="card">
+      <img src="{% static 'menu/chole bhature.jpeg' %}" alt="Chole Bhature">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Chole Bhature</div>
+          <div class="dish-desc">Spicy chickpea curry with fluffy deep-fried bhature.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹129</div>
+          <div class="offer-badge">10% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 22 -- Veg Momos -->
+    <article class="card">
+      <img src="{% static 'menu/veg momos.jpeg' %}" alt="Veg Momos">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Veg Momos</div>
+          <div class="dish-desc">Steamed dumplings served with spicy chutney.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹99</div>
+          <div class="offer-badge">15% OFF</div>
+        </div>
+      </div>
+    </article>
+
+   
+    <!-- 24 -- Shawarma -->
+    <article class="card">
+      <img src="{% static 'menu/shawarma.jpeg' %}" alt="Shawarma">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Chicken Shawarma</div>
+          <div class="dish-desc">Middle-eastern wrap with garlic sauce & pickles.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹149</div>
+          <div class="offer-badge">12% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 25 -- Egg Curry -->
+    <article class="card">
+      <img src="{% static 'menu/egg curry.jpeg' %}" alt="Egg Curry">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Egg Curry</div>
+          <div class="dish-desc">Boiled eggs simmered in a rich onion-tomato gravy.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹99</div>
+          <div class="offer-badge">8% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 26 -- Fried Rice -->
+    <article class="card">
+      <img src="{% static 'menu/veg rice.jpeg' %}" alt="Fried Rice">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Veg Fried Rice</div>
+          <div class="dish-desc">Wok-fried rice with colorful vegetables & sauces.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹129</div>
+          <div class="offer-badge">10% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 27 -- Hakka Noodles -->
+    <article class="card">
+      <img src="{% static 'menu/hakka noodels.jpeg' %}" alt="Hakka Noodles">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Hakka Noodles</div>
+          <div class="dish-desc">Stir-fried noodles tossed with veggies & soy.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹119</div>
+          <div class="offer-badge">10% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 28 -- Chocolate Fudge Cake -->
+    <article class="card">
+      <img src="{% static 'menu/chocolate fudge cake.jpeg' %}" alt="Chocolate Cake">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Chocolate Fudge Cake</div>
+          <div class="dish-desc">Decadent chocolate layers with silky ganache.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹599</div>
+          <div class="offer-badge">Buy 1 Get 1</div>
+        </div>
+      </div>
+    </article>
+
+        <!-- 40 -- Prawn Fry -->
+    <article class="card">
+      <img src="{% static 'menu/prawn fry.jpeg' %}" alt="Prawn Fry">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Crispy Prawn Fry</div>
+          <div class="dish-desc">Peppery fried prawns — crunchy & tasty.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹249</div>
+          <div class="offer-badge">10% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    
+    <!-- 44 -- Spring Rolls -->
+    <article class="card">
+      <img src="{% static 'menu/spring rolls.jpeg' %}" alt="Spring Rolls">
+      <div class="meta">
+        <div>
+          <div class="dish-name">Veg Spring Rolls</div>
+          <div class="dish-desc">Golden rolls stuffed with shredded veggies.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹99</div>
+          <div class="offer-badge">10% OFF</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 44 -- lollipop -->
+    <article class="card">
+      <img src="{% static 'menu/veg lollipop.jpeg' %}" alt="Spring Rolls">
+      <div class="meta">
+        <div>
+          <div class="dish-name">lollipop</div>
+          <div class="dish-desc">Golden rolls stuffed with shredded veggies.</div>
+        </div>
+        <div class="row">
+          <div class="price">₹99</div>
+          <div class="offer-badge">10% OFF</div>
+        </div>
+      </div>
+    </article>
+     
+    <!-- 44 --  -->
+    <article class="card">
+      <img src="{% static 'menu/pakora.jpeg' %}" alt="Spring Rolls">
+      <div class="meta">
+        <div>
+          <div class="dish-name">pakora</div>
+          <div class="dish-desc">Golden rolls stuffed with shredded </div>
+        </div>
+        <div class="row">
+          <div class="price">₹99</div>
+          <div class="offer-badge">10% OFF</div>
+        </div>
+      </div>
+    </article>
+</body>
+</html>
